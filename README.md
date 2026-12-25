@@ -12,6 +12,7 @@ assets/css/styles.css   All styles; colors and fonts are tokens at the top (:roo
 assets/js/main.js       Mobile menu, header border on scroll, floating WhatsApp button, footer year
 assets/fonts/           Self-hosted Newsreader + IBM Plex Sans (SIL OFL 1.1, licenses alongside)
 assets/img/             logo.svg, favicon.svg + PNG fallbacks, og-image.png (link preview, 1200x630)
+tests/                  Layout and analytics checks (Python standard library only)
 robots.txt, sitemap.xml
 ```
 
@@ -26,6 +27,8 @@ python3 -m http.server 8000
 
 - **Text:** edit `index.html` directly. Contact links (WhatsApp, email, form, Instagram) appear several times; search for the URL to change them all.
 - **Colors and fonts:** change the CSS variables at the top of `assets/css/styles.css`.
+- **Team cards:** every card needs the same number of lines. If you add or remove one, update both row counts under `.team` in `assets/css/styles.css`, or the lines overlap on desktop. `python3 -m unittest discover tests` checks this.
+- **Google Analytics:** the measurement ID (`G-2LHV41T2EH`) appears twice in the `<head>` of `index.html`. Local previews also send visits to it.
 - **Link preview image:** `assets/img/og-image.png`. If you change the name or tagline, regenerate it (1200x630 PNG).
 - **Domain:** `https://estudiocontableadr.com.ar/` is hard-coded in the canonical, Open Graph and JSON-LD tags in `index.html`, and in `robots.txt` and `sitemap.xml`.
 

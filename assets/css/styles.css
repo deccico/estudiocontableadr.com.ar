@@ -902,14 +902,15 @@ svg {
   }
 
   @supports (grid-template-rows: subgrid) {
+    /* One row per child of .person; with fewer, the extra children overlap in the last row. */
     .team {
-      grid-template-rows: repeat(4, auto);
+      grid-template-rows: repeat(5, auto);
       row-gap: 0;
     }
 
     .person {
       display: grid;
-      grid-row: span 4;
+      grid-row: span 5;
       grid-template-rows: subgrid;
       align-content: start;
     }
